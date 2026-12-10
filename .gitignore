@@ -1,7 +1,6 @@
-﻿/build/
+/build/
+/obj/
 /.vs/
 *.suo
 *.user
 *.pdb
-*.obj
-*.exp

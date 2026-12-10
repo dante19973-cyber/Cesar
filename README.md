@@ -1,48 +1,37 @@
-# Caesar DLL
+# CaesarCipher
 
-Windows DLL in C++17 for Caesar cipher encryption and decryption of UTF-8
-strings. It rotates English letters through the 26-letter English alphabet and
-Ukrainian letters through the 33-letter Ukrainian alphabet. Letter case is
-preserved. Spaces, punctuation, digits, emoji, and other Unicode characters
-are left unchanged.
+Небольшая библиотека C# в формате .NET DLL для шифрования и расшифрования шифром Цезаря. Поддерживаются английская (26 букв) и украинская (33 буквы) абетки. Регистр сохраняется; пробелы, цифры, пунктуация и другие символы не меняются.
 
-## Build
+Библиотека собрана как управляемая сборка **Any CPU** для .NET Framework 4.0 и выше. Предварительно собранная DLL находится в файле `CaesarCipher.dll`.
 
-From a Visual Studio Developer PowerShell or Developer Command Prompt:
+## Сборка
+
+В Visual Studio Developer PowerShell, при установленном .NET Framework 4.0 Developer Pack, выполните:
 
 ```powershell
-cmake -S . -B build -A x64
-cmake --build build --config Release
+msbuild CaesarCipher.csproj /p:Configuration=Release
 ```
 
-The DLL will be created at `build/Release/caesar.dll` (along with its import
-library, `caesar.lib`). Use `-A Win32` instead of `-A x64` to build a 32-bit DLL.
+Собранная DLL появится в `build/Release/CaesarCipher.dll`.
 
-## C++ usage
+Можно также собрать DLL компилятором .NET Framework напрямую:
 
-Include `include/caesar.h`, link against `caesar.lib`, and place `caesar.dll`
-beside the application executable or in a directory on the Windows DLL search
-path:
-
-```cpp
-#include "caesar.h"
-#include <string>
-
-int main() {
-    const char* message = "Привіт, World!";
-    const std::size_t needed = caesar_encrypt_utf8(message, 3, nullptr, 0);
-    if (needed == 0) return 1;
-
-    std::string encrypted(needed, '\0');
-    if (caesar_encrypt_utf8(message, 3, encrypted.data(), encrypted.size()) != needed) {
-        return 1;
-    }
-    encrypted.resize(needed - 1);
-}
+```powershell
+$framework = "$env:WINDIR\Microsoft.NET\Framework64\v4.0.30319"
+& "$framework\csc.exe" /nologo /target:library /out:CaesarCipher.dll /reference:"$framework\System.dll" CaesarCipher.cs
 ```
 
-The exported functions are `caesar_encrypt_utf8` and `caesar_decrypt_utf8`.
-Both return the required output buffer size in bytes, including the terminating
-NUL. Call with `output == nullptr` to query the size. If the buffer is too
-small, the function returns the required size without writing output. A return
-value of `0` indicates a null input, invalid UTF-8, or an allocation failure.
+## Использование
+
+Добавьте ссылку на `CaesarCipher.dll` в C# проект и вызовите методы:
+
+```csharp
+using CaesarCipher;
+
+string encrypted = Cipher.Encrypt("Привіт, World!", 3);
+string original = Cipher.Decrypt(encrypted, 3);
+```
+
+`Encrypt(string text, int shift)` шифрует текст, а `Decrypt(string text, int shift)` выполняет обратное преобразование. Сдвиг может быть отрицательным. Методы выбрасывают `ArgumentNullException`, если `text` равен `null`.
+
+Шифр Цезаря предназначен для обучения и не обеспечивает современную защиту данных.
