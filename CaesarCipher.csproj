@@ -1,19 +1,23 @@
-<?xml version="1.0" encoding="utf-8"?>
-<Project ToolsVersion="15.0" DefaultTargets="Build" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+<Project Sdk="Microsoft.NET.Sdk">
   <PropertyGroup>
-    <Configuration Condition=" '$(Configuration)' == '' ">Release</Configuration>
-    <Platform Condition=" '$(Platform)' == '' ">AnyCPU</Platform>
-    <ProjectGuid>{BF476F85-1F17-4EB2-84D0-9B5B4DD4F945}</ProjectGuid>
-    <OutputType>Library</OutputType>
-    <RootNamespace>CaesarCipher</RootNamespace>
+    <TargetFramework>net40</TargetFramework>
     <AssemblyName>CaesarCipher</AssemblyName>
-    <TargetFrameworkVersion>v4.0</TargetFrameworkVersion>
-    <OutputPath>build\$(Configuration)\</OutputPath>
-    <LangVersion>5</LangVersion>
+    <RootNamespace>CaesarCipher</RootNamespace>
+    <GenerateAssemblyInfo>false</GenerateAssemblyInfo>
+    <Version>1.0.0</Version>
+    <PackageId>Dante19973.CaesarCipher</PackageId>
+    <Authors>dante19973-cyber</Authors>
+    <Description>Caesar cipher library for Latin and Ukrainian text.</Description>
+    <PackageTags>caesar;cipher;encryption;ukrainian;latin;education</PackageTags>
+    <PackageProjectUrl>https://github.com/dante19973-cyber/Cesar</PackageProjectUrl>
+    <RepositoryUrl>https://github.com/dante19973-cyber/Cesar</RepositoryUrl>
+    <RepositoryType>git</RepositoryType>
+    <RepositoryBranch>main</RepositoryBranch>
+    <PackageReadmeFile>README.md</PackageReadmeFile>
+    <GenerateDocumentationFile>true</GenerateDocumentationFile>
   </PropertyGroup>
+
   <ItemGroup>
-    <Reference Include="System" />
-    <Compile Include="CaesarCipher.cs" />
+    <None Update="README.md" Pack="true" PackagePath="\" />
   </ItemGroup>
-  <Import Project="$(MSBuildToolsPath)\Microsoft.CSharp.targets" />
 </Project>
