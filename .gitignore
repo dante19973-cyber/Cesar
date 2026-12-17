@@ -1,6 +1,9 @@
 /build/
 /obj/
+/bin/
 /.vs/
 *.suo
 *.user
 *.pdb
+*.nupkg
+*.snupkg
